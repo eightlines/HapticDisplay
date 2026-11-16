@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "HapticKnob") (type "KiCad") (uri "${KIPRJMOD}/HapticKnob.pretty") (options "") (descr "HapticKnob project footprints"))
+)

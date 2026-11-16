@@ -1,0 +1,12 @@
+(footprint "MotorSlot_3.1x4.7mm"
+	(version 20260206)
+	(generator "gen_pcb")
+	(layer "F.Cu")
+	(descr "Slotted mounting hole for an M2.5 motor screw, 3.1 x 4.7 mm, copied from the AS5600 kit board")
+	(property "Reference" "REF**" (at 0 -3.6 0) (layer "F.SilkS") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "MotorSlot_3.1x4.7mm" (at 0 3.6 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_circle (center 0 0) (end 3.2 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+	(fp_circle (center 0 0) (end 3.2 0) (stroke (width 0.05) (type solid)) (fill no) (layer "B.CrtYd"))
+	(pad "" np_thru_hole oval (at 0 0) (size 4.7 3.1) (drill oval 4.7 3.1) (layers "*.Cu" "*.Mask"))
+)

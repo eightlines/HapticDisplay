@@ -1,0 +1,1337 @@
+{
+ "J1": {
+  "uuid": "3e3de2fe-594c-5568-9f6c-0e370eb2500c",
+  "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",
+  "value": "PWR 12-24V",
+  "pads": {
+   "1": "/VIN_RAW",
+   "2": "/GND"
+  },
+  "fields": {
+   "MPN": "MPT 0,5/2-2,54 (1725656) or KF120-2.54-2P",
+   "LCSC": "C3029316"
+  },
+  "datasheet": "",
+  "description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+ },
+ "F1": {
+  "uuid": "d92fada7-31d1-5f35-b2b4-c4f6edbdd495",
+  "footprint": "Fuse:Fuse_1812_4532Metric",
+  "value": "1.1A 33V",
+  "pads": {
+   "1": "/VIN_RAW",
+   "2": "/VIN_F"
+  },
+  "fields": {
+   "MPN": "1812L110/33",
+   "LCSC": "C70119"
+  },
+  "datasheet": "",
+  "description": "Resettable fuse, polymeric positive temperature coefficient"
+ },
+ "D1": {
+  "uuid": "c844b77d-8224-5ddc-859b-8b30bc28fe09",
+  "footprint": "Diode_SMD:D_SMA",
+  "value": "SS34",
+  "pads": {
+   "1": "/VM",
+   "2": "/VIN_F"
+  },
+  "fields": {
+   "MPN": "SS34",
+   "LCSC": "C8678"
+  },
+  "datasheet": "https://www.vishay.com/docs/88751/ss32.pdf",
+  "description": "40V 3A Schottky Diode, SMA"
+ },
+ "D2": {
+  "uuid": "40294b1b-0bba-5f8e-914e-ef2ac46f8110",
+  "footprint": "Diode_SMD:D_SMA",
+  "value": "SMAJ24A",
+  "pads": {
+   "1": "/VM",
+   "2": "/GND"
+  },
+  "fields": {
+   "MPN": "SMAJ24A",
+   "LCSC": "C113962"
+  },
+  "datasheet": "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet",
+  "description": "400W unidirectional Transient Voltage Suppressor, 24.0Vr, SMA(DO-214AC)"
+ },
+ "C1": {
+  "uuid": "16603eda-c97b-5ac1-91db-5e722c35df54",
+  "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+  "value": "100u 35V",
+  "pads": {
+   "1": "/VM",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C4747966",
+   "MPN": "RST100UF35V009"
+  },
+  "datasheet": "",
+  "description": "Polarized capacitor"
+ },
+ "C2": {
+  "uuid": "82cf2723-f913-57d6-9160-3a519173c58a",
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "value": "10u 50V",
+  "pads": {
+   "1": "/VM",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C13585",
+   "MPN": "CL31A106KBHNNNE"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C3": {
+  "uuid": "431d4295-36ea-58b0-b879-3f1c7e3bedeb",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "100n 50V",
+  "pads": {
+   "1": "/VM",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C14663",
+   "MPN": "CC0603KRX7R9BB104"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "D3": {
+  "uuid": "29c919b3-4031-5d29-98ae-6b9d6ba75fc8",
+  "footprint": "Diode_SMD:D_SOD-123",
+  "value": "B5819W",
+  "pads": {
+   "1": "/VBUCK",
+   "2": "/VM"
+  },
+  "fields": {
+   "MPN": "B5819W",
+   "LCSC": "C8598"
+  },
+  "datasheet": "",
+  "description": "Schottky diode"
+ },
+ "D4": {
+  "uuid": "12d13dcd-c2bc-5d24-99af-330b726f341c",
+  "footprint": "Diode_SMD:D_SOD-123",
+  "value": "B5819W",
+  "pads": {
+   "1": "/VBUCK",
+   "2": "/VBUS"
+  },
+  "fields": {
+   "MPN": "B5819W",
+   "LCSC": "C8598"
+  },
+  "datasheet": "",
+  "description": "Schottky diode"
+ },
+ "C4": {
+  "uuid": "3ba5d876-407d-528c-9d44-fe0d41c9eb2a",
+  "footprint": "Capacitor_SMD:C_1206_3216Metric",
+  "value": "4.7u 50V",
+  "pads": {
+   "1": "/VBUCK",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C51205",
+   "MPN": "CL31B475KBHNNNE"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C5": {
+  "uuid": "4be79341-5a56-5242-a4d0-aeca91b5ef24",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "100n 50V",
+  "pads": {
+   "1": "/VBUCK",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C14663",
+   "MPN": "CC0603KRX7R9BB104"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "U1": {
+  "uuid": "c20966b8-8155-5f5a-9864-25ff5d3bbfb3",
+  "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+  "value": "LMR16006XDDCR",
+  "pads": {
+   "1": "/BUCK_CB",
+   "2": "/GND",
+   "3": "/BUCK_FB",
+   "4": "unconnected-(U1-~{SHDN}-Pad4)",
+   "5": "/VBUCK",
+   "6": "/BUCK_SW"
+  },
+  "fields": {
+   "MPN": "LMR16006XDDCR",
+   "LCSC": "C87080"
+  },
+  "datasheet": "http://www.ti.com/lit/ds/symlink/lmr16006y-q1.pdf",
+  "description": "Simple Switcher Buck Regulator, Vin=4-40V, Iout=600mA, Adjustable output voltage, SOT-23-6 package"
+ },
+ "C6": {
+  "uuid": "c6b49cd4-94dc-517f-85c0-12c3c971a8a3",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "100n 50V",
+  "pads": {
+   "1": "/BUCK_CB",
+   "2": "/BUCK_SW"
+  },
+  "fields": {
+   "LCSC": "C14663",
+   "MPN": "CC0603KRX7R9BB104"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "D5": {
+  "uuid": "94699bc9-643f-57bb-a4e7-b65e6d89a930",
+  "footprint": "Diode_SMD:D_SMA",
+  "value": "SS16",
+  "pads": {
+   "1": "/BUCK_SW",
+   "2": "/GND"
+  },
+  "fields": {
+   "MPN": "SS16",
+   "LCSC": "C2923925"
+  },
+  "datasheet": "",
+  "description": "Schottky diode"
+ },
+ "L1": {
+  "uuid": "d1a5f0c9-6a69-5adb-93c3-b363e37302f1",
+  "footprint": "Inductor_SMD:L_APV_ANR4030",
+  "value": "22uH 1A",
+  "pads": {
+   "1": "/BUCK_SW",
+   "2": "/+3V3"
+  },
+  "fields": {
+   "LCSC": "C167883",
+   "MPN": "FNR4030S220MT"
+  },
+  "datasheet": "",
+  "description": "Inductor"
+ },
+ "R1": {
+  "uuid": "cf38ac2c-def8-5964-9dc2-2ff8881def86",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "33k 1%",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/BUCK_FB"
+  },
+  "fields": {
+   "LCSC": "C25779",
+   "MPN": "0402WGF3302TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R2": {
+  "uuid": "c74592c6-9db4-5723-97d6-34af409749db",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k 1%",
+  "pads": {
+   "1": "/BUCK_FB",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "C7": {
+  "uuid": "7c79dc3f-84e4-5dbf-9192-7421252aa25d",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "22u 25V",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C45783",
+   "MPN": "CL21A226MAQNNNE"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C8": {
+  "uuid": "8423cc1e-10cd-5c9f-a569-16e4bfc55a43",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "22u 25V",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C45783",
+   "MPN": "CL21A226MAQNNNE"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "R3": {
+  "uuid": "1df79340-b472-5069-b02f-fff53c4c1af5",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "2.2k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/LED_PWR"
+  },
+  "fields": {
+   "LCSC": "C25879",
+   "MPN": "0402WGF2201TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "D6": {
+  "uuid": "b3582740-d160-5f77-9f3a-0d4fe199cb29",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "value": "PWR green",
+  "pads": {
+   "1": "/GND",
+   "2": "/LED_PWR"
+  },
+  "fields": {
+   "LCSC": "C12624",
+   "MPN": "KT-0603G"
+  },
+  "datasheet": "",
+  "description": "Light emitting diode"
+ },
+ "U2": {
+  "uuid": "2f4d0977-ac8c-5042-b83e-db2789ecfcdb",
+  "footprint": "RF_Module:ESP32-C3-WROOM-02",
+  "value": "ESP32-C3-WROOM-02-N4",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/MCU_EN",
+   "3": "/PWM_A",
+   "4": "/PWM_B",
+   "5": "/PWM_C",
+   "6": "/DRV_EN",
+   "7": "/LED_STAT",
+   "8": "/BOOT",
+   "9": "/GND",
+   "10": "/DRV_NFAULT",
+   "11": "/UART_RX",
+   "12": "/UART_TX",
+   "13": "/USB_DN",
+   "14": "/USB_DP",
+   "15": "/VM_SENSE",
+   "16": "/IO2",
+   "17": "/I2C_SCL",
+   "18": "/I2C_SDA",
+   "19": "/GND"
+  },
+  "fields": {
+   "MPN": "ESP32-C3-WROOM-02-N4",
+   "LCSC": "C2934560"
+  },
+  "datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf",
+  "description": "802.11 b/g/n Wi\u00adFi and Bluetooth 5 module, ESP32\u00adC3 SoC, RISC\u00adV microprocessor, On-board antenna"
+ },
+ "C9": {
+  "uuid": "f175a576-0d84-54e1-9067-fbd84afb2304",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "value": "10u 25V",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C15850",
+   "MPN": "CL21A106KAYNNNE"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C10": {
+  "uuid": "70d769d8-7616-5168-bbeb-3dc5895ffffd",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "100n",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C1525",
+   "MPN": "CL05B104KO5NNNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "R4": {
+  "uuid": "d1dd7235-7027-5bd5-a160-19cab7895ac2",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/MCU_EN"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "C11": {
+  "uuid": "efa2aa9a-476e-58eb-a16f-23e644be80da",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "1u",
+  "pads": {
+   "1": "/MCU_EN",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C52923",
+   "MPN": "CL05A105KA5NQNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "R5": {
+  "uuid": "564fc9c5-41b5-5f4c-bcff-1e1477f9cc61",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/BOOT"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R6": {
+  "uuid": "640826fa-3897-572a-b811-f391a640505c",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/LED_STAT"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R7": {
+  "uuid": "c5e5a716-7134-5700-bd71-f39bd5f8117a",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/IO2"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R8": {
+  "uuid": "d31a2ca5-686a-55f8-bc2f-4a14eb9c050f",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "1k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/LED_STAT_A"
+  },
+  "fields": {
+   "LCSC": "C11702",
+   "MPN": "0402WGF1001TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "D7": {
+  "uuid": "b9f068d2-1e95-5669-8291-b9f70e817c7a",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "value": "STAT blue",
+  "pads": {
+   "1": "/LED_STAT",
+   "2": "/LED_STAT_A"
+  },
+  "fields": {
+   "LCSC": "C2288",
+   "MPN": "KT-0603B"
+  },
+  "datasheet": "",
+  "description": "Light emitting diode"
+ },
+ "SW1": {
+  "uuid": "0e58e763-78e7-52cc-98e0-1a8604b5f0a5",
+  "footprint": "Button_Switch_SMD:SW_SPST_EVQP7A",
+  "value": "RESET",
+  "pads": {
+   "1": "/MCU_EN",
+   "2": "/GND"
+  },
+  "fields": {
+   "MPN": "EVQ-P7A01P",
+   "LCSC": "C79167"
+  },
+  "datasheet": "",
+  "description": "Push button switch, generic, two pins"
+ },
+ "SW2": {
+  "uuid": "bdbfd16f-042b-5606-88cd-f5307ce34a8d",
+  "footprint": "Button_Switch_SMD:SW_SPST_EVQP7A",
+  "value": "BOOT",
+  "pads": {
+   "1": "/BOOT",
+   "2": "/GND"
+  },
+  "fields": {
+   "MPN": "EVQ-P7A01P",
+   "LCSC": "C79167"
+  },
+  "datasheet": "",
+  "description": "Push button switch, generic, two pins"
+ },
+ "R9": {
+  "uuid": "b107628d-97ec-5cef-8a55-91705e9304b8",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "100k",
+  "pads": {
+   "1": "/VM",
+   "2": "/VM_SENSE"
+  },
+  "fields": {
+   "LCSC": "C25741",
+   "MPN": "0402WGF1003TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R10": {
+  "uuid": "4b855b9e-5342-5bdc-8f63-5134e3ba3a15",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/VM_SENSE",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "C12": {
+  "uuid": "2d31a58c-fe67-5f6b-8841-755fbaaaf23c",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "100n",
+  "pads": {
+   "1": "/VM_SENSE",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C1525",
+   "MPN": "CL05B104KO5NNNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "U3": {
+  "uuid": "14eda1be-c71c-5a79-bca6-b8ed0af99a80",
+  "footprint": "Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP3.4x9.5mm_Mask2.4x6.17mm_ThermalVias",
+  "value": "DRV8313PWPR",
+  "pads": {
+   "27": "/PWM_A",
+   "26": "/DRV_EN",
+   "25": "/PWM_B",
+   "24": "/DRV_EN",
+   "23": "/PWM_C",
+   "22": "/DRV_EN",
+   "16": "/DRV_NRST",
+   "17": "/DRV_NSLP",
+   "12": "/GND",
+   "13": "/GND",
+   "5": "/MOT_U",
+   "8": "/MOT_V",
+   "9": "/MOT_W",
+   "18": "/DRV_NFAULT",
+   "19": "unconnected-(U3-~{COMPO}-Pad19)",
+   "15": "/DRV_V3P3",
+   "1": "/DRV_CP1",
+   "2": "/DRV_CP2",
+   "3": "/DRV_VCP",
+   "21": "unconnected-(U3-NC-Pad21)",
+   "4": "/VM",
+   "11": "/VM",
+   "14": "/GND",
+   "20": "/GND",
+   "28": "/GND",
+   "29": "/GND",
+   "6": "/GND",
+   "7": "/GND",
+   "10": "/GND"
+  },
+  "fields": {
+   "MPN": "DRV8313PWPR",
+   "LCSC": "C92482"
+  },
+  "datasheet": "https://www.ti.com/lit/ds/symlink/drv8313.pdf",
+  "description": "Triple half-bridge driver, 8 to 60 V, 2.5 A peak, HTSSOP-28"
+ },
+ "C13": {
+  "uuid": "bb078764-ed53-5e4b-86b6-dabc38529a4d",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "100n 50V",
+  "pads": {
+   "1": "/VM",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C14663",
+   "MPN": "CC0603KRX7R9BB104"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C14": {
+  "uuid": "ce9c74f3-22ec-585a-a404-b10a7c374cde",
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "value": "100n 50V",
+  "pads": {
+   "1": "/VM",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C14663",
+   "MPN": "CC0603KRX7R9BB104"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C15": {
+  "uuid": "096fec99-28cc-54bb-93a8-745545dfddfa",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "10n 50V",
+  "pads": {
+   "1": "/DRV_CP1",
+   "2": "/DRV_CP2"
+  },
+  "fields": {
+   "LCSC": "C15195",
+   "MPN": "CL05B103KB5NNNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C16": {
+  "uuid": "2b7f9dff-a62b-5f6c-ab42-eb822f1d17b7",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "100n 16V",
+  "pads": {
+   "1": "/DRV_VCP",
+   "2": "/VM"
+  },
+  "fields": {
+   "LCSC": "C1525",
+   "MPN": "CL05B104KO5NNNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C17": {
+  "uuid": "99a7b718-f5bd-52b2-929f-55d934801038",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "470n",
+  "pads": {
+   "1": "/DRV_V3P3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C47339",
+   "MPN": "CL05A474KP5NNNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "R11": {
+  "uuid": "db45806a-667d-5aeb-9f0f-9dd2998a10e9",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/DRV_NRST"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R12": {
+  "uuid": "7ec86a58-5f62-5271-aeaa-cf07411415bb",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/DRV_NSLP"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R13": {
+  "uuid": "641dc763-4812-5dbe-985e-0fc992184e2a",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/DRV_NFAULT"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R14": {
+  "uuid": "7772ca14-7ab6-5fd6-b3e5-003ca8deeb9a",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/DRV_EN",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R15": {
+  "uuid": "9f86fff5-9663-5b84-bd11-c5c2805ee5d8",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "1k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/LED_FLT_A"
+  },
+  "fields": {
+   "LCSC": "C11702",
+   "MPN": "0402WGF1001TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "D8": {
+  "uuid": "5f9abb86-9347-56e4-827c-206a65dec878",
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "value": "FAULT red",
+  "pads": {
+   "1": "/DRV_NFAULT",
+   "2": "/LED_FLT_A"
+  },
+  "fields": {
+   "LCSC": "C2286",
+   "MPN": "KT-0603R"
+  },
+  "datasheet": "",
+  "description": "Light emitting diode"
+ },
+ "J2": {
+  "uuid": "4829cb76-46a8-57b4-84d0-4651df25e9b3",
+  "footprint": "Connector_Molex:Molex_PicoBlade_53261-0371_1x03-1MP_P1.25mm_Horizontal",
+  "value": "MOTOR U V W",
+  "pads": {
+   "1": "/MOT_U",
+   "2": "/MOT_V",
+   "3": "/MOT_W"
+  },
+  "fields": {
+   "MPN": "53261-0371",
+   "LCSC": "C293630"
+  },
+  "datasheet": "",
+  "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+ },
+ "U4": {
+  "uuid": "7df597d7-167b-5e3e-8601-7f94dcf16b41",
+  "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "value": "AS5600-ASOM",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/+3V3",
+   "6": "/ENC_SDA",
+   "7": "/ENC_SCL",
+   "8": "/ENC_DIR",
+   "3": "/ENC_OUT",
+   "5": "/ENC_PGO",
+   "4": "/GND"
+  },
+  "fields": {
+   "MPN": "AS5600-ASOM",
+   "LCSC": "C79815"
+  },
+  "datasheet": "https://look.ams-osram.com/m/7059eac7531a86fd/original/AS5600-DS000365.pdf",
+  "description": "12-bit magnetic rotary position sensor, I2C, SOIC-8"
+ },
+ "C18": {
+  "uuid": "6a44b24c-587b-5099-a238-84832b68f94d",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "100n",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C1525",
+   "MPN": "CL05B104KO5NNNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "C19": {
+  "uuid": "6f588e35-ac58-59f2-bbe3-7feb2579eb26",
+  "footprint": "Capacitor_SMD:C_0402_1005Metric",
+  "value": "1u",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C52923",
+   "MPN": "CL05A105KA5NQNC"
+  },
+  "datasheet": "",
+  "description": "Unpolarized capacitor"
+ },
+ "R16": {
+  "uuid": "b92c49a9-edec-51b9-88c0-3996c538ddb9",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/ENC_DIR"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R17": {
+  "uuid": "193258ea-f3e1-5f02-a438-e7e6e9677468",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "10k",
+  "pads": {
+   "1": "/ENC_PGO",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C25744",
+   "MPN": "0402WGF1002TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R18": {
+  "uuid": "bd697e3a-bcad-5b25-99d9-e133343ef8ad",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "4.7k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/I2C_SDA"
+  },
+  "fields": {
+   "LCSC": "C25900",
+   "MPN": "0402WGF4701TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R19": {
+  "uuid": "29d4d52f-019f-5d11-a7ff-87e211c75b1d",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "4.7k",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/I2C_SCL"
+  },
+  "fields": {
+   "LCSC": "C25900",
+   "MPN": "0402WGF4701TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "JP1": {
+  "uuid": "daae1c6c-37aa-577f-8af0-f8422b9ae82e",
+  "footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
+  "value": "SDA",
+  "pads": {
+   "1": "/I2C_SDA",
+   "2": "/ENC_SDA"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "Solder Jumper, 2-pole, closed/bridged"
+ },
+ "JP2": {
+  "uuid": "4f531149-353f-591e-a93a-f9714c3a29dd",
+  "footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
+  "value": "SCL",
+  "pads": {
+   "1": "/I2C_SCL",
+   "2": "/ENC_SCL"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "Solder Jumper, 2-pole, closed/bridged"
+ },
+ "J3": {
+  "uuid": "57a70eaa-aeef-53a7-a945-d67324ba21a5",
+  "footprint": "Connector_Molex:Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal",
+  "value": "EXT ENCODER",
+  "pads": {
+   "1": "/+3V3",
+   "2": "/GND",
+   "3": "/I2C_SCL",
+   "4": "/I2C_SDA"
+  },
+  "fields": {
+   "MPN": "53261-0471",
+   "LCSC": "C696092"
+  },
+  "datasheet": "",
+  "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+ },
+ "J4": {
+  "uuid": "511de150-06c8-5acb-8467-9d0375a5d001",
+  "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "value": "USB-C",
+  "pads": {
+   "A1": "/GND",
+   "A4": "/VBUS",
+   "A5": "/USB_CC1",
+   "A6": "/USB_DP",
+   "A7": "/USB_DN",
+   "A8": "unconnected-(J4-SBU1-PadA8)",
+   "A9": "/VBUS",
+   "A12": "/GND",
+   "B1": "/GND",
+   "B4": "/VBUS",
+   "B5": "/USB_CC2",
+   "B6": "/USB_DP",
+   "B7": "/USB_DN",
+   "B8": "unconnected-(J4-SBU2-PadB8)",
+   "B9": "/VBUS",
+   "B12": "/GND",
+   "SH": "/GND"
+  },
+  "fields": {
+   "MPN": "TYPE-C-31-M-12",
+   "LCSC": "C165948"
+  },
+  "datasheet": "https://www.usb.org/sites/default/files/documents/usb_type-c.zip",
+  "description": "USB 2.0-only 16P Type-C Receptacle connector"
+ },
+ "R20": {
+  "uuid": "fcdc150a-6b8f-5187-993f-f27af54d8a7f",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "5.1k",
+  "pads": {
+   "1": "/USB_CC1",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C25905",
+   "MPN": "0402WGF5101TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "R21": {
+  "uuid": "37a2d416-aa96-5f8b-9de0-10cb14fe555f",
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "value": "5.1k",
+  "pads": {
+   "1": "/USB_CC2",
+   "2": "/GND"
+  },
+  "fields": {
+   "LCSC": "C25905",
+   "MPN": "0402WGF5101TCE"
+  },
+  "datasheet": "",
+  "description": "Resistor"
+ },
+ "U5": {
+  "uuid": "957bfddf-e0f6-5c42-af6d-ddfe09f987de",
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "value": "USBLC6-2SC6",
+  "pads": {
+   "1": "/USB_DN",
+   "2": "/GND",
+   "3": "/USB_DP",
+   "4": "/USB_DP",
+   "5": "/VBUS",
+   "6": "/USB_DN"
+  },
+  "fields": {
+   "MPN": "USBLC6-2SC6",
+   "LCSC": "C7519"
+  },
+  "datasheet": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+  "description": "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+ },
+ "TP1": {
+  "uuid": "f32a5b25-2b44-5c57-8a6f-cebc440d66d4",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "VIN_RAW",
+  "pads": {
+   "1": "/VIN_RAW"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP2": {
+  "uuid": "90c11473-fcc9-5e52-9537-f9076f9be459",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "VM",
+  "pads": {
+   "1": "/VM"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP3": {
+  "uuid": "a88ee5ee-32c1-5239-b338-a0701f22dfbf",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "VBUS",
+  "pads": {
+   "1": "/VBUS"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP4": {
+  "uuid": "e5dbaa57-94fd-5df7-b760-c8fd525fba6a",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "+3V3",
+  "pads": {
+   "1": "/+3V3"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP5": {
+  "uuid": "3dc41e34-cf5a-5c29-afb2-ac25021539ed",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "GND",
+  "pads": {
+   "1": "/GND"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP6": {
+  "uuid": "18744d78-615d-5e94-ae27-2c69eb02004f",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "GND",
+  "pads": {
+   "1": "/GND"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP7": {
+  "uuid": "8839106f-50cb-5e14-a834-bf9546acf953",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "PWM_A",
+  "pads": {
+   "1": "/PWM_A"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP8": {
+  "uuid": "0cbf7407-ccea-5776-aca2-d4c35c751b0b",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "PWM_B",
+  "pads": {
+   "1": "/PWM_B"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP9": {
+  "uuid": "4afba2c1-e6f2-5d94-bfe9-257d2609f2ca",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "PWM_C",
+  "pads": {
+   "1": "/PWM_C"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP10": {
+  "uuid": "f7b4913c-681a-5db7-b280-3e2ae70ec1b4",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "DRV_EN",
+  "pads": {
+   "1": "/DRV_EN"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP11": {
+  "uuid": "69050b2c-ea33-5d96-8af1-4accbc995434",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "DRV_NFAULT",
+  "pads": {
+   "1": "/DRV_NFAULT"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP12": {
+  "uuid": "393b6487-23dc-5061-99e6-b2476244e889",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "DRV_NRST",
+  "pads": {
+   "1": "/DRV_NRST"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP13": {
+  "uuid": "80f51b96-507b-5963-9a4e-7b00e5eeccc1",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "DRV_NSLP",
+  "pads": {
+   "1": "/DRV_NSLP"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP14": {
+  "uuid": "5b8ba380-1010-5a08-b640-c96121ba5ff2",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "I2C_SDA",
+  "pads": {
+   "1": "/I2C_SDA"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP15": {
+  "uuid": "a45c3faf-d9bc-5f16-b03a-3164536eab60",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "I2C_SCL",
+  "pads": {
+   "1": "/I2C_SCL"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP16": {
+  "uuid": "990bb99a-a6dc-5882-822b-09d1a1d77191",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "ENC_OUT",
+  "pads": {
+   "1": "/ENC_OUT"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP17": {
+  "uuid": "9ee3dca0-84c6-50e1-8e2a-ccdb8c3dc993",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "MOT_U",
+  "pads": {
+   "1": "/MOT_U"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP18": {
+  "uuid": "9092dbd8-8828-5d59-810f-1f7cbcc34929",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "MOT_V",
+  "pads": {
+   "1": "/MOT_V"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP19": {
+  "uuid": "1921b077-a671-582c-8537-0524b237a02b",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "MOT_W",
+  "pads": {
+   "1": "/MOT_W"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP20": {
+  "uuid": "3eb3af6b-4c41-5c81-a35e-adaa698b880d",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "UART_TX",
+  "pads": {
+   "1": "/UART_TX"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP21": {
+  "uuid": "a103e246-e442-5a57-85b6-5476768e3ea5",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "UART_RX",
+  "pads": {
+   "1": "/UART_RX"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP22": {
+  "uuid": "d13a46bb-61e7-5859-bc3a-1b6d21fb5387",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "IO2",
+  "pads": {
+   "1": "/IO2"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP23": {
+  "uuid": "0d082f63-7f75-5bac-8738-0f9034a0e9e9",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "VM_SENSE",
+  "pads": {
+   "1": "/VM_SENSE"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP24": {
+  "uuid": "32214cd2-2647-5a2a-a1cc-965cbca196dc",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "MCU_EN",
+  "pads": {
+   "1": "/MCU_EN"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "TP25": {
+  "uuid": "18c44e75-2ffa-5c81-9c3d-1084a22654f5",
+  "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+  "value": "BOOT",
+  "pads": {
+   "1": "/BOOT"
+  },
+  "fields": {},
+  "datasheet": "",
+  "description": "test point"
+ },
+ "H1": {
+  "uuid": "8dfce6fe-21be-5778-bb7c-3ae0db0df4ab",
+  "footprint": "HapticKnob:MotorSlot_3.1x4.7mm",
+  "value": "Motor slot M2.5",
+  "pads": {},
+  "fields": {},
+  "datasheet": "",
+  "description": "Mounting Hole without connection"
+ },
+ "H2": {
+  "uuid": "358fff63-c171-574f-bde9-bf5a2cabbe42",
+  "footprint": "HapticKnob:MotorSlot_3.1x4.7mm",
+  "value": "Motor slot M2.5",
+  "pads": {},
+  "fields": {},
+  "datasheet": "",
+  "description": "Mounting Hole without connection"
+ },
+ "H3": {
+  "uuid": "c859b75e-95a4-5153-8313-5307f73f447a",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "value": "M3 case",
+  "pads": {},
+  "fields": {},
+  "datasheet": "",
+  "description": "Mounting Hole without connection"
+ },
+ "H4": {
+  "uuid": "aa3dca92-6e33-5745-b877-b7e6d8852635",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "value": "M3 case",
+  "pads": {},
+  "fields": {},
+  "datasheet": "",
+  "description": "Mounting Hole without connection"
+ },
+ "H5": {
+  "uuid": "956f8c0d-f41e-5a6a-a670-71c4ee0da346",
+  "footprint": "MountingHole:MountingHole_3.2mm_M3",
+  "value": "M3 case",
+  "pads": {},
+  "fields": {},
+  "datasheet": "",
+  "description": "Mounting Hole without connection"
+ }
+}
