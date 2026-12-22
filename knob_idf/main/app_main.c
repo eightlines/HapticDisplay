@@ -72,10 +72,8 @@ knob_view_t knob_view(void)
 {
     settings_t cfg = settings_get();
     motor_status_t m = motor_status();
-    float sign = cfg.reversed ? -1 : 1;
-    float angle = wrap_2pi(sign * m.angle);
-    return (knob_view_t){.motor = m, .angle = angle, .velocity = sign * m.velocity,
-                         .detent = detent_index(cfg.detents, angle) + 1, .detents = cfg.detents, .vm = s_vm,
+    return (knob_view_t){.motor = m, .angle = m.angle, .velocity = m.velocity,
+                         .detent = detent_index(cfg.detents, m.angle) + 1, .detents = cfg.detents, .vm = s_vm,
                          .loop_hz = s_loop_hz, .loop_max_us = s_loop_max_us};
 }
 

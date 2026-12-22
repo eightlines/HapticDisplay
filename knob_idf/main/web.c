@@ -49,9 +49,9 @@ static esp_err_t get_params(httpd_req_t *req)
     char json[256];
     snprintf(json, sizeof json,
              "{\"numDetents\":%d,\"detentStrength\":%.4g,\"deadZone\":%.4g,\"springStiffness\":%.4g,"
-             "\"damping\":%.4g,\"overshootAllow\":%.4g,\"reversed\":%s,\"maxVolts\":%.4g}",
+             "\"damping\":%.4g,\"overshootAllow\":%.4g,\"reversed\":%s,\"endStop\":%s,\"maxVolts\":%.4g}",
              s.detents, s.strength, s.dead_zone, s.stiffness, s.damping, s.overshoot, s.reversed ? "true" : "false",
-             MOTOR_MAX_VOLTS);
+             s.end_stop ? "true" : "false", MOTOR_MAX_VOLTS);
     return send_json(req, json);
 }
 
@@ -86,6 +86,8 @@ static esp_err_t post_params(httpd_req_t *req)
     update(doc, "overshootAllow", &s.overshoot, 0.1f, 1);
     const cJSON *reversed = cJSON_GetObjectItemCaseSensitive(doc, "reversed");
     if (cJSON_IsBool(reversed)) s.reversed = cJSON_IsTrue(reversed);
+    const cJSON *stop = cJSON_GetObjectItemCaseSensitive(doc, "endStop");
+    if (cJSON_IsBool(stop)) s.end_stop = cJSON_IsTrue(stop);
     cJSON_Delete(doc);
     settings_set(s);
     return get_params(req);
@@ -93,7 +95,23 @@ static esp_err_t post_params(httpd_req_t *req)
 
 static esp_err_t post_reset(httpd_req_t *req)
 {
-    settings_set(SETTINGS_DEFAULT);
+    // North and direction describe how the knob is mounted, not how it feels, so keep them
+    settings_t now = settings_get(), s = SETTINGS_DEFAULT;
+    s.north = now.north;
+    s.reversed = now.reversed;
+    settings_set(s);
+    return get_params(req);
+}
+
+// Makes the knob's present position detent 1
+static esp_err_t post_north(httpd_req_t *req)
+{
+    motor_status_t m = motor_status();
+    if (!m.encoder_ok) return send_error(req, "The encoder is not replying");
+    if (m.state == MOTOR_CALIBRATING) return send_error(req, "Wait for calibration to finish");
+    settings_t s = settings_get();
+    s.north = m.encoder;
+    settings_set(s);
     return get_params(req);
 }
 
@@ -120,6 +138,7 @@ void web_start(void)
         {.uri = "/api/params", .method = HTTP_GET, .handler = get_params},
         {.uri = "/api/params", .method = HTTP_POST, .handler = post_params},
         {.uri = "/api/reset", .method = HTTP_POST, .handler = post_reset},
+        {.uri = "/api/north", .method = HTTP_POST, .handler = post_north},
         {.uri = "/api/motor", .method = HTTP_POST, .handler = post_motor},
     };
     for (int i = 0; i < sizeof routes / sizeof routes[0]; i++) ESP_ERROR_CHECK(httpd_register_uri_handler(server, &routes[i]));

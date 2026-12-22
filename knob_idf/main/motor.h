@@ -15,11 +15,13 @@ typedef enum { MOTOR_WAITING, MOTOR_CALIBRATING, MOTOR_ON, MOTOR_OFF, MOTOR_FAUL
 typedef struct {
     motor_state_t state;
     const char *reason;    // why it stopped, for MOTOR_FAULT
-    float angle;           // rad, 0..2pi, in the motor's own direction
-    float velocity;        // rad/s
+    float angle;           // rad, 0..2pi from detent 1, held at the ends when the end stop is on
+    float velocity;        // rad/s, same direction as angle
     float torque;          // volts
     int   direction;       // +1, or -1 when the encoder counts the other way
     float zero;            // electrical zero, rad
+    float encoder;         // raw encoder angle, rad
+    bool  encoder_ok;
 } motor_status_t;
 
 void motor_init(void);

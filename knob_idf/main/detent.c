@@ -48,3 +48,37 @@ float detent_torque(const settings_t *s, float angle, float velocity)
     float torque = limit * tanhf((spring - velocity * s->damping) / limit);
     return torque > MOTOR_MAX_VOLTS ? MOTOR_MAX_VOLTS : torque < -MOTOR_MAX_VOLTS ? -MOTOR_MAX_VOLTS : torque;
 }
+
+// ---- End stop ----
+#define STOP_STIFFNESS  15.0f   // volts per radian past the stop, up to MOTOR_MAX_VOLTS
+#define STOP_DAMPING    0.06f   // volts per rad/s
+#define RETURN_SPEED    6.0f    // rad/s, how fast the stop may bring the knob back
+
+float range_end(const settings_t *s) { return TWO_PI - TWO_PI / s->detents; }
+
+float start_position(const settings_t *s, float angle)
+{
+    if (!s->end_stop) return angle;
+    return angle > (range_end(s) + TWO_PI) / 2 ? angle - TWO_PI : angle;
+}
+
+float knob_torque(const settings_t *s, float pos, float velocity)
+{
+    float detent = detent_torque(s, pos, velocity);
+    if (!s->end_stop) return detent;
+    float end = range_end(s);
+    float side = pos > end ? 1 : pos < 0 ? -1 : 0;
+    float over = side > 0 ? pos - end : -pos;       // how far past the stop
+    if (side == 0 || over < s->dead_zone) return detent;
+
+    float outward = velocity * side;
+    float push = STOP_STIFFNESS * (over - s->dead_zone);   // eases in, no step
+    if (push > MOTOR_MAX_VOLTS) push = MOTOR_MAX_VOLTS;
+    push += STOP_DAMPING * outward;
+    if (outward < -RETURN_SPEED) push += 0.3f * (outward + RETURN_SPEED);   // come back gently
+    // Close to the last detent its own pull may be stronger than the stop's
+    if (over < TWO_PI / s->detents / 2 && -detent * side > push) push = -detent * side;
+    if (push > MOTOR_MAX_VOLTS) push = MOTOR_MAX_VOLTS;
+    if (push < -MOTOR_MAX_VOLTS) push = -MOTOR_MAX_VOLTS;
+    return -push * side;
+}

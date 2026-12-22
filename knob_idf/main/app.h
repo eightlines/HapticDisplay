@@ -7,7 +7,7 @@
 
 typedef struct {
     motor_status_t motor;
-    float angle;          // as reported to the outside: follows "Reverse direction"
+    float angle;          // rad from detent 1
     float velocity;
     int   detent;         // 1-based
     int   detents;

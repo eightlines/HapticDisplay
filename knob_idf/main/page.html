@@ -38,6 +38,8 @@ input[type=number]{font:inherit;width:84px;padding:6px 8px;text-align:right;bord
 input[type=range]{width:100%;height:28px;accent-color:var(--accent);margin-top:2px}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px}
+.act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.act small{flex:1;min-width:170px;color:var(--soft);font-size:13px}
+#wall{stroke:var(--warn);stroke-width:5;stroke-linecap:round}
 #push{color:var(--soft);font-size:14px}#push b{color:var(--ink)}
 details{margin-top:20px;color:var(--soft);font-size:14px}summary{cursor:pointer;padding:6px 0}
 details p{padding:4px 0}code{font:13px ui-monospace,Consolas,monospace;color:var(--ink)}
@@ -56,15 +58,18 @@ details p{padding:4px 0}code{font:13px ui-monospace,Consolas,monospace;color:var
     <h2>Position</h2>
     <svg viewBox="0 0 300 300" role="img" aria-label="Knob position">
       <g id="ticks"></g>
+      <line id="wall" x1="150" y1="10" x2="150" y2="42" visibility="hidden"/>
       <circle cx="150" cy="150" r="104" fill="var(--bg)" stroke="var(--line)"/>
       <g id="needle"><line x1="150" y1="54" x2="150" y2="78" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/></g>
       <text id="num" x="150" y="164">–</text><text id="of" x="150" y="190"></text>
     </svg>
     <dl><div><dt>Angle</dt><dd id="angle">–</dd></div><div><dt>Speed</dt><dd id="speed">–</dd></div><div><dt>Supply</dt><dd id="vm">–</dd></div></dl>
+    <div class="act"><button id="north">Set as position 1</button><small id="northNote">Makes the knob's present position number 1. Turn the motor off first to place it freely.</small></div>
   </section>
   <section aria-label="Feel">
     <div class="top"><h2>Feel</h2><span id="saved" role="status"></span></div>
     <div id="rows"></div>
+    <div class="row"><label for="endStop"><span>End stop<small>Blocks turning between the last position and position 1</small></span><input type="checkbox" id="endStop"></label></div>
     <div class="row"><label for="reversed"><span>Reverse direction<small>If the display turns the opposite way to the knob</small></span><input type="checkbox" id="reversed"></label></div>
     <div class="foot"><span id="push"></span><button id="reset">Restore defaults</button></div>
   </section>
@@ -74,6 +79,7 @@ details p{padding:4px 0}code{font:13px ui-monospace,Consolas,monospace;color:var
   <p><code>GET /api/params</code> current settings</p>
   <p><code>POST /api/params</code> change settings, as JSON</p>
   <p><code>POST /api/motor?on=1</code> or <code>on=0</code> turn the motor on or off</p>
+  <p><code>POST /api/north</code> make the present position number 1</p>
   <p><code>POST /api/reset</code> restore the default settings</p>
 </details>
 </main>
@@ -93,14 +99,14 @@ async function call(url,opt={}){
   try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}
 }
 function note(t,bad){$('saved').textContent=t;$('saved').className=bad?'bad':''}
-function show(p){P=p;for(const [k] of F){const v=+(+p[k]).toFixed(3);if(document.activeElement!==$(k))$(k).value=v;$(k+'R').value=v}$('reversed').checked=p.reversed;push();ticks()}
+function show(p){P=p;for(const [k] of F){const v=+(+p[k]).toFixed(3);if(document.activeElement!==$(k))$(k).value=v;$(k+'R').value=v}$('reversed').checked=p.reversed;$('endStop').checked=p.endStop;push();ticks()}
 function push(){
   const o=P.overshootAllow,s=P.detentStrength,raw=(o>=.5?1:Math.sin(Math.PI*o))*s*P.springStiffness,m=1.5*s;
   const v=m?m*Math.tanh(raw/m):0,cap=P.maxVolts;
   $('push').innerHTML=`Peak push <b>${Math.min(v,cap).toFixed(2)} V</b>`+(v>=cap?', at the safety limit':` of ${cap.toFixed(1)} V`);
 }
 function ticks(){
-  const n=P.numDetents;if(drawn===n)return;drawn=n;shown=null;let h='';
+  const n=P.numDetents;$('wall').setAttribute('transform',`rotate(${-180/n} 150 150)`);$('wall').setAttribute('visibility',P.endStop?'visible':'hidden');if(drawn===n)return;drawn=n;shown=null;let h='';
   for(let i=0;i<n;i++)h+=`<line class="tick" x1="150" y1="14" x2="150" y2="32" transform="rotate(${i*360/n} 150 150)"/>`;
   $('ticks').innerHTML=h;
 }
@@ -117,7 +123,10 @@ for(const [k,,,a,b] of F){
   $(k).onchange=e=>{if(!P)return;let v=parseFloat(e.target.value);if(isNaN(v))v=P[k];v=Math.min(b,Math.max(a,v));if(k==='numDetents')v=Math.round(v);e.target.value=v;$(k+'R').value=v;edit(k,v)};
 }
 $('reversed').onchange=e=>P&&edit('reversed',e.target.checked);
-$('reset').onclick=async()=>{if(!confirm('Restore all feel settings to their defaults?'))return;clearTimeout(timer);edits++;try{show(await call('/api/reset',{method:'POST'}));note('Saving…')}catch(e){note('Could not restore defaults.',true)}};
+$('endStop').onchange=e=>P&&edit('endStop',e.target.checked);
+let northTimer;
+$('north').onclick=async()=>{const n=$('northNote'),t=n.dataset.t||(n.dataset.t=n.textContent);let m='Done. This is now position 1.';try{const r=await fetch('/api/north',{method:'POST'});if(!r.ok)m='Not set: '+(await r.json()).error+'.';else note('Saving…')}catch(e){m='Not set. Check the connection and try again.'}n.textContent=m;clearTimeout(northTimer);northTimer=setTimeout(()=>n.textContent=t,4000)};
+$('reset').onclick=async()=>{if(!confirm('Restore the feel settings to their defaults? Position 1 and the direction stay as they are.'))return;clearTimeout(timer);edits++;try{show(await call('/api/reset',{method:'POST'}));note('Saving…')}catch(e){note('Could not restore defaults.',true)}};
 $('power').onclick=async()=>{powerBusy=true;$('power').disabled=true;try{await call('/api/motor?on='+(D.state==='on'?0:1),{method:'POST'})}catch(e){}setTimeout(()=>{powerBusy=false;lastState=''},400)};
 const S={on:['Motor on',''],off:['Motor off',''],waiting:['Waiting for power','Connect 12 V to start'],calibrating:['Calibrating','Keep hands off the knob'],fault:['Motor stopped','']};
 function state(s,extra){
@@ -134,7 +143,7 @@ async function poll(){
     state(d.state,d.state==='fault'?d.reason:'');
     goal=d.angle*180/Math.PI;
     $('num').textContent=d.detent;$('of').textContent='of '+d.numDetents;
-    $('angle').textContent=(goal%360).toFixed(1)+'°';$('speed').textContent=(Math.abs(d.velocity)<.15?0:d.velocity).toFixed(1)+' rad/s';$('vm').textContent=d.vm.toFixed(1)+' V';
+    $('angle').textContent=(Math.round(goal*10)%3600/10).toFixed(1)+'°';$('speed').textContent=(Math.abs(d.velocity)<.15?0:d.velocity).toFixed(1)+' rad/s';$('vm').textContent=d.vm.toFixed(1)+' V';
     if(d.numDetents===drawn)[...$('ticks').children].forEach((t,i)=>t.classList.toggle('here',i===d.detent-1));
     if(d.saved&&$('saved').textContent==='Saving…')note('Saved');
   }catch(e){if(++fails>2){state('offline','');P=fails>5?null:P}}

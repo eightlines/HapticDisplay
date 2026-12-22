@@ -12,7 +12,9 @@ typedef struct {
     float stiffness;    // 0.1-3, higher = snappier
     float damping;      // 0-0.2, higher = less bouncy
     float overshoot;    // 0.1-1, higher = more elastic
-    bool  reversed;     // flips the reported angle and detent number, not the forces
+    bool  reversed;     // which way counts up: tick if the display turns opposite to the knob
+    bool  end_stop;     // block turning between the last detent and detent 1
+    float north;        // encoder angle of detent 1, rad. Set by hand from the web page
 } settings_t;
 
 extern const settings_t SETTINGS_DEFAULT;

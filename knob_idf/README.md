@@ -39,14 +39,17 @@ The motor loop runs 2000 times a second in its own high-priority task. Everythin
 | Request | Does |
 | --- | --- |
 | `GET /api/data` | Position, speed, supply, motor state, `loopHz` and `loopMaxUs` |
-| `GET /api/params` | Current settings |
+| `GET /api/params` | Current settings, including `endStop` and `reversed` |
 | `POST /api/params` | Change settings, as JSON |
 | `POST /api/motor?on=1` or `on=0` | Motor on or off |
-| `POST /api/reset` | Restore default settings |
+| `POST /api/north` | Make the present position number 1 |
+| `POST /api/reset` | Restore the default feel; keeps position 1 and the direction |
 
 There is no password on the page or the API.
 
 ## Limits
+
+The end stop is motor force, not a mechanical stop. It gives a few degrees under a firm push, a strong hand can turn past it, and it only works while the motor is on. Released past the stop, the knob comes back to the end it was pushed from.
 
 The push is capped at 2 V (`MOTOR_MAX_VOLTS` in `main/motor.h`), which suits a 12 V supply limited to 0.3 A.
 

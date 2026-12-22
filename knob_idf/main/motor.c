@@ -21,7 +21,9 @@ static int s_dir = -1;                  // rev 0.1 reports -1; measured during c
 static float s_zero;
 static bool s_calibrated;
 static int s_raw, s_misses;
-static float s_vel;
+static float s_vel;                     // in the encoder's direction
+static float s_pos;                     // from detent 1, not wrapped while the end stop is on
+static bool s_restart_pos = true;
 
 void motor_init(void)
 {
@@ -47,7 +49,8 @@ void motor_set_supply(float vm, bool good)
 motor_status_t motor_status(void)
 {
     return (motor_status_t){.state = s_state, .reason = s_reason, .angle = s_angle, .velocity = s_velocity,
-                            .torque = s_torque, .direction = s_dir, .zero = s_zero};
+                            .torque = s_torque, .direction = s_dir, .zero = s_zero,
+                            .encoder = s_raw * COUNT_RAD, .encoder_ok = s_misses == 0};
 }
 
 static void stop(motor_state_t next, const char *reason)
@@ -166,18 +169,44 @@ static void start(void)
         drv_enable(true);
     }
     s_vel = 0;
+    s_restart_pos = true;       // calibration may have changed the direction
     s_state = MOTOR_ON;
+}
+
+// Follows the knob's position from detent 1 in the direction that counts up
+static void track_position(const settings_t *cfg, float mech, int sign)
+{
+    static settings_t used;
+    float angle = wrap_2pi(sign * (mech - cfg->north));
+    bool changed = cfg->north != used.north || cfg->reversed != used.reversed || cfg->end_stop != used.end_stop;
+    used = *cfg;
+    if (changed || s_restart_pos || s_state != MOTOR_ON) {
+        s_pos = start_position(cfg, angle);
+        s_restart_pos = false;
+    } else {
+        float move = wrap_2pi(angle - s_pos);
+        s_pos += move > TWO_PI / 2 ? move - TWO_PI : move;
+        // Forced a whole turn past a stop: forget the extra turn rather than unwinding it
+        if (cfg->end_stop && s_pos > range_end(cfg) + TWO_PI) s_pos -= TWO_PI;
+        if (cfg->end_stop && s_pos < -TWO_PI) s_pos += TWO_PI;
+        if (!cfg->end_stop) s_pos = wrap_2pi(s_pos);
+    }
+    float shown = s_pos;
+    if (cfg->end_stop) shown = shown < 0 ? 0 : shown > range_end(cfg) ? range_end(cfg) : shown;
+    s_angle = shown;
 }
 
 void motor_step(float dt)
 {
     int before = s_raw;
     bool enc_ok = read_encoder();
-    float v = s_dir * count_diff(s_raw, before) * COUNT_RAD / dt;
+    float v = count_diff(s_raw, before) * COUNT_RAD / dt;
     s_vel += (v - s_vel) * dt / (VEL_TF + dt);
-    s_velocity = s_vel;
     float mech = s_raw * COUNT_RAD;
-    s_angle = wrap_2pi(s_dir * mech);
+    settings_t cfg = settings_get();
+    int turn = cfg.reversed ? -1 : 1;       // counting direction relative to the motor's own
+    track_position(&cfg, mech, turn * s_dir);
+    s_velocity = turn * s_dir * s_vel;
 
     int request = s_request;
     if (request >= 0) {
@@ -197,7 +226,6 @@ void motor_step(float dt)
         if (s_vm < VM_STOP) { s_reason = ""; s_state = MOTOR_WAITING; }
         return;
     }
-    settings_t cfg = settings_get();
-    s_torque = detent_torque(&cfg, s_angle, s_vel);
-    apply(s_torque, s_dir * MOTOR_POLE_PAIRS * mech - s_zero);
+    s_torque = knob_torque(&cfg, s_pos, s_velocity);
+    apply(turn * s_torque, s_dir * MOTOR_POLE_PAIRS * mech - s_zero);
 }

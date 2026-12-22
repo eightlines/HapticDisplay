@@ -6,7 +6,7 @@
 #include "nvs.h"
 
 const settings_t SETTINGS_DEFAULT = {.detents = 12, .strength = 1.5f, .dead_zone = 0.03f, .stiffness = 0.2f,
-                                     .damping = 0.02f, .overshoot = 0.8f, .reversed = false};
+                                     .damping = 0.02f, .overshoot = 0.8f, .reversed = false, .end_stop = false, .north = 0};
 
 static settings_t s_cfg;
 static portMUX_TYPE s_lock = portMUX_INITIALIZER_UNLOCKED;
@@ -27,6 +27,7 @@ static settings_t checked(settings_t s)
     s.stiffness = limit(s.stiffness, 0.1f, 3, SETTINGS_DEFAULT.stiffness);
     s.damping   = limit(s.damping, 0, 0.2f, SETTINGS_DEFAULT.damping);
     s.overshoot = limit(s.overshoot, 0.1f, 1, SETTINGS_DEFAULT.overshoot);
+    s.north     = limit(s.north, 0, 6.2831854f, 0);
     return s;
 }
 
@@ -46,6 +47,8 @@ void settings_load(void)
     uint8_t b;
     if (nvs_get_i32(s_nvs, "detents", &n) == ESP_OK) s.detents = n;
     if (nvs_get_u8(s_nvs, "reversed", &b) == ESP_OK) s.reversed = b;
+    if (nvs_get_u8(s_nvs, "endstop", &b) == ESP_OK) s.end_stop = b;
+    load_float("north", &s.north);
     load_float("strength", &s.strength);
     load_float("deadzone", &s.dead_zone);
     load_float("stiffness", &s.stiffness);
@@ -105,6 +108,8 @@ void settings_poll(void)
     case 4: err = nvs_set_blob(s_nvs, "damping", &s.damping, sizeof(float)); break;
     case 5: err = nvs_set_blob(s_nvs, "overshoot", &s.overshoot, sizeof(float)); break;
     case 6: err = nvs_set_u8(s_nvs, "reversed", s.reversed); break;
+    case 7: err = nvs_set_u8(s_nvs, "endstop", s.end_stop); break;
+    case 8: err = nvs_set_blob(s_nvs, "north", &s.north, sizeof(float)); break;
     default:
         err = nvs_commit(s_nvs);
         step = 0;
