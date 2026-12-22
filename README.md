@@ -4,7 +4,7 @@ A powered haptic feedback knob that sits on a large monitor. A brushless motor a
 
 ## Status
 
-The rev 0.1 board drives the motor with working detents, using the PlatformIO firmware in `knob_board`. The ESP-IDF version in `knob_idf` builds but has not been run on the board yet.
+The rev 0.1 board drives the motor with working detents. `knob_idf` is the current firmware. `knob_board` is the earlier PlatformIO version, kept as a fallback.
 
 | Folder | What it is |
 | --- | --- |
