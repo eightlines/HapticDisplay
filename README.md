@@ -1,18 +1,22 @@
 # HapticDisplay
 
-A powered haptic feedback knob with a circular display on top. The display is driven by an ESP32-P4 and wired through the motor's hollow shaft, so the screen sits inside a rotating knurled interface. UI elements are arranged around the display and selected with the knob, and the haptic detents line up with the visuals so they appear to lock into place.
+A powered haptic feedback knob that sits on a large monitor. A brushless motor and encoder create the detents, and an ESP32-C3 on a custom board runs the motor and serves a web page for tuning the feel. The knob will report its position to a display PC over WiFi, which draws the interface around it.
 
 ## Status
 
-This repo currently contains the knob firmware for the ESP32. The ESP32-P4 display work has not been integrated yet.
+The rev 0.1 board drives the motor with working detents, using the PlatformIO firmware in `knob_board`. The ESP-IDF version in `knob_idf` builds but has not been run on the board yet.
 
-| Phase | Goal | State |
-| --- | --- | --- |
-| 1. Prototype | Merge the knob firmware and ESP32-P4 display work into a common interface | In progress |
-| 2. Circuit board | Design an SMD board covering the ESP32, screen interface, BLDC driver and power, for manufacture with pick and place | Planned |
-| 3. Case | 3D printed casing | Planned |
+| Folder | What it is |
+| --- | --- |
+| `knob_idf` | ESP-IDF 5.5 firmware for the rev 0.1 board. See its [README](knob_idf/README.md) |
+| `knob_board` | PlatformIO (Arduino, SimpleFOC) firmware for the rev 0.1 board |
+| `test_motor`, `test_helloworld` | Bring-up sketches for the rev 0.1 board |
+| `hardware` | KiCad files for the board |
+| `src` | Firmware for the original ESP32 DevKit prototype, described below |
 
-The display work will build on [ESP32Rive](https://github.com/eightlines/ESP32Rive) and [PocketStream](https://github.com/eightlines/PocketStream).
+`.env` in this folder holds the WiFi details for all of them.
+
+# DevKit prototype
 
 ## Hardware
 
