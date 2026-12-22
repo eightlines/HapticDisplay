@@ -11,7 +11,7 @@ In PowerShell, from this folder:
 idf.py -p COM8 flash monitor
 ```
 
-`Ctrl+]` closes the monitor. WiFi details come from `.env` in the repo root. The target and settings come from `sdkconfig.defaults`. After changing that file, delete `sdkconfig` and rebuild.
+`Ctrl+]` closes the monitor. WiFi details come from `.env` in the repo root. The target and settings come from `sdkconfig.defaults`. After that file changes, delete `sdkconfig` and rebuild.
 
 If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process Bypass` first. It only affects that window.
 
@@ -39,6 +39,7 @@ The motor loop runs 2000 times a second in its own high-priority task. Everythin
 | Request | Does |
 | --- | --- |
 | `GET /api/data` | Position, speed, supply, motor state, `loopHz` and `loopMaxUs` |
+| `ws://…/ws` | Live stream, 50 times a second: `t` (ms), `a` (angle, rad), `v` (rad/s), `d` (position number) |
 | `GET /api/params` | Current settings, including `endStop` and `reversed` |
 | `POST /api/params` | Change settings, as JSON |
 | `POST /api/motor?on=1` or `on=0` | Motor on or off |

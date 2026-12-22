@@ -93,7 +93,7 @@ const F=[
  ['deadZone','Dead zone','Rest area at each detent, in radians',0,.2,.01],
  ['overshootAllow','Elasticity','Higher holds on longer before letting go',.1,1,.05]];
 $('rows').innerHTML=F.map(([k,n,h,a,b,s])=>`<div class="row"><label for="${k}"><span>${n}<small>${h}</small></span><input type="number" id="${k}" min="${a}" max="${b}" step="${s}"></label><input type="range" id="${k}R" aria-label="${n}" min="${a}" max="${b}" step="${s}"></div>`).join('');
-let P=null,D=null,timer=0,edits=0,sending=false,fails=0,shown=null,goal=0,drawn=0,lastState='',powerBusy=false;
+let P=null,D=null,timer=0,edits=0,sending=false,fails=0,drawn=0,lastState='',powerBusy=false;
 async function call(url,opt={}){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),3000);
   try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}
@@ -106,7 +106,7 @@ function push(){
   $('push').innerHTML=`Peak push <b>${Math.min(v,cap).toFixed(2)} V</b>`+(v>=cap?', at the safety limit':` of ${cap.toFixed(1)} V`);
 }
 function ticks(){
-  const n=P.numDetents;$('wall').setAttribute('transform',`rotate(${-180/n} 150 150)`);$('wall').setAttribute('visibility',P.endStop?'visible':'hidden');if(drawn===n)return;drawn=n;shown=null;let h='';
+  const n=P.numDetents;$('wall').setAttribute('transform',`rotate(${-180/n} 150 150)`);$('wall').setAttribute('visibility',P.endStop?'visible':'hidden');if(drawn===n)return;drawn=n;let h='';
   for(let i=0;i<n;i++)h+=`<line class="tick" x1="150" y1="14" x2="150" y2="32" transform="rotate(${i*360/n} 150 150)"/>`;
   $('ticks').innerHTML=h;
 }
@@ -141,19 +141,51 @@ async function poll(){
     if(!P)show(await call('/api/params'));
     const d=D=await call('/api/data');fails=0;
     state(d.state,d.state==='fault'?d.reason:'');
-    goal=d.angle*180/Math.PI;
-    $('num').textContent=d.detent;$('of').textContent='of '+d.numDetents;
-    $('angle').textContent=(Math.round(goal*10)%3600/10).toFixed(1)+'°';$('speed').textContent=(Math.abs(d.velocity)<.15?0:d.velocity).toFixed(1)+' rad/s';$('vm').textContent=d.vm.toFixed(1)+' V';
-    if(d.numDetents===drawn)[...$('ticks').children].forEach((t,i)=>t.classList.toggle('here',i===d.detent-1));
+    $('of').textContent='of '+d.numDetents;$('vm').textContent=d.vm.toFixed(1)+' V';
+    if(!live)position(performance.now(),d.angle,d.velocity,d.detent);
     if(d.saved&&$('saved').textContent==='Saving…')note('Saved');
   }catch(e){if(++fails>2){state('offline','');P=fails>5?null:P}}
-  setTimeout(poll,document.hidden?1000:fails?1000:100);
+  setTimeout(poll,document.hidden||fails?1000:live?300:100);
 }
+// ---- Live position ----
+// The knob streams its position 50 times a second. The dial is drawn a moment behind, so there is
+// always a newer point to move towards and the motion stays even when WiFi delivers unevenly.
+let live=false,sock=null,pts=[],lag=null,turned=0,lastText=0,cur=-1;
+function position(t,a,v,d){
+  const deg=a*180/Math.PI,last=pts[pts.length-1];
+  if(last&&t<=last.t){if(last.t-t<1000)return;pts=[];lag=null}          // the knob restarted
+  if(pts.length)turned+=((deg-turned)%360+540)%360-180;else turned=deg;   // count through 0/360
+  pts.push({t,x:turned});if(pts.length>60)pts.shift();
+  const l=performance.now()-t;lag=lag===null||l<lag?l:lag+Math.min(.5,(l-lag)*.02);
+  if(d!==cur){cur=d;$('num').textContent=d}
+  const n=performance.now();
+  if(n-lastText>90){lastText=n;$('angle').textContent=(Math.round(deg*10)%3600/10).toFixed(1)+'°';$('speed').textContent=(Math.abs(v)<.15?0:v).toFixed(1)+' rad/s'}
+}
+function connect(){
+  if(sock||document.hidden)return;
+  const s=sock=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+  let seen=0;const guard=setInterval(()=>{if(performance.now()-seen>2000)s.close()},1000);seen=performance.now();
+  s.onmessage=e=>{const m=JSON.parse(e.data);seen=performance.now();if(!live){live=true;pts=[];lag=null}position(m.t,m.a,m.v,m.d)};
+  s.onclose=()=>{clearInterval(guard);if(sock===s)sock=null;if(live){live=false;pts=[];lag=null}setTimeout(connect,1000)};
+}
+document.addEventListener('visibilitychange',()=>document.hidden?sock&&sock.close():connect());
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-(function draw(){
-  if(shown===null||still.matches)shown=goal;else shown+=(((goal-shown)%360+540)%360-180)*.3;
-  $('needle').setAttribute('transform',`rotate(${shown} 150 150)`);requestAnimationFrame(draw);
+let here=-1;
+(function draw(now){
+  if(pts.length){
+    const last=pts[pts.length-1];let x=last.x;
+    if(!still.matches){
+      const t=performance.now()-lag-(live?60:170);
+      let i=pts.length-1;while(i>0&&pts[i-1].t>t)i--;
+      const b=pts[i],a=pts[i-1];
+      x=!a||t>=b.t?b.x:t<=a.t?a.x:a.x+(b.x-a.x)*(t-a.t)/(b.t-a.t);
+    }
+    $('needle').setAttribute('transform',`rotate(${(x%360).toFixed(2)} 150 150)`);
+    const k=cur-1+drawn*100;if(k!==here){here=k;[...$('ticks').children].forEach((e,i)=>e.classList.toggle('here',i===cur-1))}
+  }
+  requestAnimationFrame(draw);
 })();
+connect();
 poll();
 </script>
 </body>

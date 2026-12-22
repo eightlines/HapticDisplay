@@ -5,6 +5,17 @@
 #include "cJSON.h"
 #include "esp_http_server.h"
 #include "esp_log.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "lwip/sockets.h"
+
+#if !CONFIG_HTTPD_WS_SUPPORT
+#error "WebSocket support is off: delete the sdkconfig file in knob_idf and build again"
+#endif
+
+#define STREAM_HZ 50
+#define MAX_SOCKETS 7
 
 extern const char page_start[] asm("_binary_page_html_start");
 
@@ -125,21 +136,64 @@ static esp_err_t post_motor(httpd_req_t *req)
     return send_json(req, "{\"status\":\"ok\"}");
 }
 
+// ---- Live position stream: ws://.../ws sends {"t":ms,"a":angle,"v":velocity,"d":detent} ----
+static httpd_handle_t s_server;
+
+static esp_err_t on_stream(httpd_req_t *req)
+{
+    if (req->method == HTTP_GET) {      // a client has just connected
+        int fd = httpd_req_to_sockfd(req), on = 1;
+        // Send each small message at once; otherwise TCP bunches them up and the motion stutters
+        setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &on, sizeof on);
+        struct timeval wait = {.tv_usec = 200000};
+        setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &wait, sizeof wait);
+        return ESP_OK;
+    }
+    uint8_t buf[64];                    // nothing is expected from the client: read and ignore
+    httpd_ws_frame_t frame = {.payload = buf};
+    return httpd_ws_recv_frame(req, &frame, sizeof buf);
+}
+
+static void stream_task(void *arg)
+{
+    TickType_t wake = xTaskGetTickCount();
+    while (true) {
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(1000 / STREAM_HZ));
+        int fds[MAX_SOCKETS];
+        size_t count = MAX_SOCKETS;
+        if (httpd_get_client_list(s_server, &count, fds) != ESP_OK) continue;
+        char text[96];
+        int len = 0;
+        for (size_t i = 0; i < count; i++) {
+            if (httpd_ws_get_fd_info(s_server, fds[i]) != HTTPD_WS_CLIENT_WEBSOCKET) continue;
+            if (!len) {
+                knob_view_t v = knob_view();
+                len = snprintf(text, sizeof text, "{\"t\":%lld,\"a\":%.4f,\"v\":%.2f,\"d\":%d}",
+                               (long long)(esp_timer_get_time() / 1000), v.angle, v.velocity, v.detent);
+            }
+            httpd_ws_frame_t frame = {.type = HTTPD_WS_TYPE_TEXT, .payload = (uint8_t *)text, .len = len};
+            if (httpd_ws_send_frame_async(s_server, fds[i], &frame) != ESP_OK) httpd_sess_trigger_close(s_server, fds[i]);
+        }
+    }
+}
+
 void web_start(void)
 {
     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
     cfg.stack_size = 6144;
     cfg.lru_purge_enable = true;
-    httpd_handle_t server;
-    ESP_ERROR_CHECK(httpd_start(&server, &cfg));
+    cfg.max_open_sockets = MAX_SOCKETS;
+    ESP_ERROR_CHECK(httpd_start(&s_server, &cfg));
     const httpd_uri_t routes[] = {
         {.uri = "/", .method = HTTP_GET, .handler = get_page},
         {.uri = "/api/data", .method = HTTP_GET, .handler = get_data},
         {.uri = "/api/params", .method = HTTP_GET, .handler = get_params},
         {.uri = "/api/params", .method = HTTP_POST, .handler = post_params},
         {.uri = "/api/reset", .method = HTTP_POST, .handler = post_reset},
+        {.uri = "/ws", .method = HTTP_GET, .handler = on_stream, .is_websocket = true},
         {.uri = "/api/north", .method = HTTP_POST, .handler = post_north},
         {.uri = "/api/motor", .method = HTTP_POST, .handler = post_motor},
     };
-    for (int i = 0; i < sizeof routes / sizeof routes[0]; i++) ESP_ERROR_CHECK(httpd_register_uri_handler(server, &routes[i]));
+    for (int i = 0; i < sizeof routes / sizeof routes[0]; i++) ESP_ERROR_CHECK(httpd_register_uri_handler(s_server, &routes[i]));
+    xTaskCreate(stream_task, "stream", 4096, NULL, 4, NULL);
 }
