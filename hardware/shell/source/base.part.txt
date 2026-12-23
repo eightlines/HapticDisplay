@@ -1,0 +1,82 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#4b5563"
+  made by print(walls: 4, infill: 25)
+  param outer_d: length = 74 in 72..84 "Outside diameter"
+  param wall: length = 1.6 in 1.4..3 "Side wall"
+  param roof_top: length = 11 in 10.6..11.8 "Top face above the board's underside"
+  param roof: length = 1.6 in 1.2..2.4 "Roof thickness"
+  param floor: length = 1.6 in 1.2..3 "Floor thickness"
+  param under: length = 2.5 in 2..5 "Space under the board"
+  param slip: length = 0.2 in 0.1..0.4 "Gap between top and base, each side"
+  param catch_out: length = 0.65 in 0.4..0.9 "How far each catch sticks out"
+  param finger: length = 1.2 in 1..1.8 "Catch arm thickness"
+  param finger_w: length = 7 in 5..12 "Catch arm width"
+  param pin_d: length = 2.9 in 2.6..3.1 "Pins through the board's M3 holes"
+  let r_out = outer_d / 2
+  let r_in = r_out - wall
+  // why: the split is level with the bottom of the USB opening, so that opening is a plain notch in the top.
+  let seam = -0.8
+  let floor_top = -under
+  let rc = r_in - slip
+  let co = catch_out
+  let posts = [[-26.31, 9.58], [26.31, 9.58], [18, -21.45]]
+
+  sketch disc_plan on xy(floor_top - floor) { outline = circle(r: r_out) }
+  disc = extrude(disc_plan, floor)
+
+  // Four springy arms with a catch near the top, made as one ring and then cut apart.
+  // why: they stand free of the rim from the floor up, because a shorter arm would crack.
+  sketch arm_section on xz {
+    arm = polygon([[rc - finger - 0.4, floor_top - 0.5], [rc, floor_top - 0.5], [rc, 6.2], [rc + co, 6.2 + co], [rc + co, 6.5 + co], [rc - 0.35, 9], [rc - finger, 9], [rc - finger, floor_top + 0.6], [rc - finger - 0.4, floor_top]])
+  }
+  arm_ring = revolve(arm_section, axis: y)
+  sketch arm_gaps on xy(20) {
+    ring = circle(r: r_out + 5) - circle(r: rc - finger - 3)
+    one = rect(10, finger_w, center: [rc, 0])
+    // why: these four angles keep clear of USB, the two buttons, 12 V, the motor plug and the antenna.
+    gaps = ring - turn(one, 40 deg) - turn(one, 140 deg) - turn(one, 220 deg) - turn(one, 320 deg)
+  }
+  arms_apart = cut(arm_gaps, depth: 20 - floor_top)
+
+  sketch rim_plan on xy(floor_top - 0.5) {
+    ring = circle(r: r_out) - circle(r: rc - 1)
+    slot_one = rect(6, finger_w + 1.2, center: [rc + 0.5 - 3, 0])
+    rim = ring - turn(slot_one, 40 deg) - turn(slot_one, 140 deg) - turn(slot_one, 220 deg) - turn(slot_one, 320 deg)
+  }
+  rim = extrude(rim_plan, seam - floor_top + 0.5)
+  sketch lip_plan on xy(seam - 0.2) {
+    ring = circle(r: rc) - circle(r: rc - 1)
+    slot_one = rect(8, finger_w + 1.2, center: [rc, 0])
+    usb = rect(17, 10, center: [0, -rc])
+    lip = ring - turn(slot_one, 40 deg) - turn(slot_one, 140 deg) - turn(slot_one, 220 deg) - turn(slot_one, 320 deg) - usb
+  }
+  lip = extrude(lip_plan, 1.7)
+
+  sketch boss_plan on xy(floor_top - 0.5) { bosses = repeat(circle(d: 5.8), at: posts) }
+  bosses = extrude(boss_plan, under + 0.5)
+  sketch pin_plan on xy(-0.5) { pins = repeat(circle(d: pin_d), at: posts) }
+  pins = extrude(pin_plan, 5.3)
+  pin_tips = chamfer(edges(pins.end), 0.5)
+
+  sketch pry_plan on xy(seam) {
+    one = rect(4, 8, center: [r_in + 2, 0])
+    notches = turn(one, 60 deg) + turn(one, 240 deg)
+  }
+  pry_notches = cut(pry_plan, depth: 1)
+  // why: the user asked for these marks on the bottom part, not on the top.
+  // + is the south pin and - the north pin of the 12 V connector. R is reset and B is boot.
+  sketch marks_plan on disc.bottom {
+    plus_h = rect(5, 1.2, center: [-28.5, 4.5])
+    plus_v = rect(1.2, 5, center: [-28.5, 4.5])
+    minus = rect(5, 1.2, center: [-28.5, -4.5])
+    r = text("R", height: 5, stroke: 1, at: [-10.4, 25], align: center)
+    b = text("B", height: 5, stroke: 1, at: [10.4, 25], align: center)
+  }
+  marks = cut(marks_plan, depth: 0.4)
+  foot = chamfer(edges(disc.bottom, disc.sides), 0.6)
+
+  frame board_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

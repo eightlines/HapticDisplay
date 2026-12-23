@@ -1,0 +1,20 @@
+partdown 2
+// rough: the 2804 motor, from two measured sizes; the shaft hole is a guess
+part "Motor rotor" {
+  material "1018 steel"
+  color "#4a4d52"
+  bought
+  param motor_d: length = 34.53 "Diameter"
+  param motor_h: length = 11.06 "Height"
+  sketch plan on xy { outline = circle(d: motor_d) }
+  can = extrude(plan, motor_h)
+  // rough: the still part under it, sized as in the shell design
+  sketch neck_plan on xy(-0.6) { outline = circle(d: motor_d - 6) }
+  neck = extrude(neck_plan, 0.8)
+  sketch still_plan on xy(-4) { outline = circle(d: motor_d) }
+  still = extrude(still_plan, 3.6)
+  edge = chamfer(edges(can.top, can.sides), 0.4)
+  shaft = hole(can.top, at: [0, 0], d: 7)
+  screws = hole(can.top, at: ring(center: [0, 0], d: 16, count: 4, start: 45 deg), d: 2.5, depth: 3)
+  frame base = place(origin: [0, 0, -4], z: [0, 0, 1])
+}

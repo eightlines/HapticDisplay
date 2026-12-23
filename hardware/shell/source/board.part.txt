@@ -1,0 +1,11 @@
+partdown 2
+part "Knob board (rev 0.1)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#1f6b45"
+  bought
+  designation "HapticKnob board, rev 0.1, assembled"
+  body = import("knob_pcb.step")
+  // why: the 3D model has a screw terminal under the board, but the user fitted 90 degree pins instead.
+  no_terminal = cut(below: xy(-0.02))
+  frame board_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

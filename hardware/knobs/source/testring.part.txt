@@ -1,0 +1,20 @@
+partdown 2
+// A quick print that tries the fit alone, before a whole knob.
+part "Fit test cap" {
+  material "PETG"
+  color "#9aa0a6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param bite: length = 0.15 in 0..0.5 "Squeeze on each side"
+  param marks: count = 2 in 1..3 "Notches that tell the caps apart"
+  use core = part("core.part", bite: bite)
+  let outer_r = core.skirt_r + 1.2
+  sketch plan on xy { outline = circle(r: outer_r) }
+  ring = extrude(plan, core.grip_h + 2)
+  socket = cut(import: core)
+  // why: the top and the outer wall are like a knob's, since without them it grips about half as hard
+  sketch notch_plan on xy(20) { notches = spin(circle(d: 2, center: [outer_r, 0]), count: marks, step: 12 deg) }
+  notches = cut(notch_plan, depth: 20 - core.grip_h)
+  frame print_bed = place(ring.top, at: [0, 0])
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,61 @@
+partdown 2
+part "Top" {
+  use base = part("base.part")
+  material "PETG"
+  color "#e7e2d6"
+  made by print(walls: 4, infill: 25)
+  param usb_w: length = 14 in 10..18 "USB opening width"
+  param usb_h: length = 8 in 6..9 "USB opening height"
+  param power_w: length = 6.6 in 5..12 "12 V opening width"
+  param power_top: length = 7.8 in 4..8.2 "12 V opening top"
+  param button_d: length = 2.2 in 1.5..3 "Reset and boot pinholes"
+  param motor_gap: length = 0.6 in 0.4..2 "Gap around the motor"
+  param motor_d: length = 34.53 in 30..40 "Motor diameter"
+  let under_roof = base.roof_top - base.roof
+  let ri = base.r_in
+  let posts = [[-26.31, 9.58], [26.31, 9.58], [18, -21.45]]
+
+  sketch cap_plan on xy(base.seam) { outline = circle(r: base.r_out) }
+  cap = extrude(cap_plan, base.roof_top - base.seam)
+  // why: a bevel, not a round, so that it prints cleanly with the top face on the bed.
+  edge = chamfer(edges(cap.top), 1.5)
+  sketch hollow_plan on xy(under_roof) { outline = circle(r: ri) }
+  hollow = cut(hollow_plan, depth: under_roof - base.seam)
+
+  sketch tube_plan on xy(under_roof + 0.4) { tubes = repeat(circle(d: 5.8), at: posts) }
+  tubes = extrude(tube_plan, under_roof + 0.4 - 1.75, down: true)
+  sketch socket_plan on xy(5.45) { sockets = repeat(circle(d: 3.3), at: posts) }
+  sockets = cut(socket_plan, depth: 3.8)
+
+  sketch motor_plan on xy(base.roof_top) { bore = circle(d: motor_d + 2 * motor_gap) }
+  motor_hole = cut(motor_plan, depth: base.roof + 0.3)
+
+  // The groove that the catches click into, and a bevel that leads them in.
+  sketch groove_section on xz {
+    groove = polygon([[ri - 0.5, 5.85], [ri + base.catch_out - 0.1, 5.85 + 0.5 + base.catch_out - 0.1], [ri + base.catch_out - 0.1, 6.75 + base.catch_out], [ri - 0.5, 7.25 + 2 * base.catch_out]])
+    lead_in = polygon([[ri - 0.5, base.seam - 1.1], [ri + 0.6, base.seam], [ri - 0.5, base.seam + 1.1]])
+    }
+  groove = cut(groove_section, axis: y)
+
+  // why: the user's cable did not fit. 14 x 8 takes any plug body up to the USB-C limit of 12.35 x 6.5.
+  sketch usb_plan on xz(45) { opening = rect(usb_w, usb_h, center: [0, 3.2], corner: 1.2) + rect(usb_w, 4, center: [0, -0.8]) }
+  usb_opening = cut(usb_plan, depth: 25)
+  sketch power_plan on yz(-20) { opening = rect(power_w, power_top + 2, center: [0, power_top / 2 - 1], corner: 0.8) }
+  power_opening = cut(power_plan, depth: 25)
+
+  // Reset is on the left of the USB port and boot on the right, seen from above with USB toward you.
+  let button_z = 2.3
+  let ang = atan2(28.57, 10.4)
+  let ro = base.r_out
+  frame reset_side = place(origin: [-ro * cos(ang), -ro * sin(ang), button_z], z: [-cos(ang), -sin(ang), 0])
+  frame boot_side = place(origin: [ro * cos(ang), -ro * sin(ang), button_z], z: [cos(ang), -sin(ang), 0])
+  reset_hole = hole(reset_side, at: [0, 0], d: button_d, depth: 4, countersink_d: button_d + 1.4)
+  boot_hole = hole(boot_side, at: [0, 0], d: button_d, depth: 4, countersink_d: button_d + 1.4)
+
+  // Extra room over the tall capacitor C1.
+  sketch cap_room_plan on xy(under_roof + 0.6) { room = rect(9, 7.8, center: [17.5, 17.5], corner: 1) }
+  cap_room = cut(cap_room_plan, depth: 1.1)
+
+  frame board_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(cap.top, at: [-25, 0])
+}

@@ -1,0 +1,29 @@
+partdown 2
+part "Spiral wave" {
+  material "PETG"
+  color "#2f6f8f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  use core = part("core.part")
+
+  param outer_d: length = 43.2 in 42.6..50 "Outside diameter"
+  param cap_t: length = 2 in 1.6..5 "Thickness of the flat top"
+  param waves: count = 24 in 12..36 "Number of waves"
+  param depth: length = 0.9 in 0.4..0.9 "Depth of the waves"
+  param lean: angle = 40 in 0..45 "Slant of the waves"
+  let height = core.grip_h + cap_t
+
+  sketch plan on xy { outline = circle(d: outer_d) }
+  knob = extrude(plan, height)
+  // why: a bevel, not a round, so that the top prints cleanly face down
+  top_edge = chamfer(edges(knob.top, knob.sides), 0.8)
+  // The spring fingers
+  socket = cut(import: core)
+  frame print_bed = place(knob.top, at: [0, 0])
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Round waves that wind up the side; the top 1.4 mm stays a clean ring
+  let twist = 360 deg * tan(lean) / (pi * outer_d)
+  let wave = formula(is: (1 + sin(waves * (atan2(y, x) + twist * z))) / 2)
+  texture = cut(where: [sqrt(x * x + y * y) > outer_d / 2 - depth * wave(), z < height - 1.4], detail: 0.25)
+}

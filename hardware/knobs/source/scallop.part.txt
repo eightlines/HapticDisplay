@@ -1,0 +1,30 @@
+partdown 2
+part "Finger scallops" {
+  material "PETG"
+  color "#6b8f3a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  use core = part("core.part")
+
+  param outer_d: length = 43.2 in 42.6..50 "Outside diameter"
+  param cap_t: length = 2 in 1.6..5 "Thickness of the flat top"
+  param scallops: count = 14 in 8..20 "Number of scallops"
+  param depth: length = 0.9 in 0.4..0.9 "Depth of the scallops"
+  let height = core.grip_h + cap_t
+
+  // Shallow hollows that a fingertip rests in, with rounded ridges
+  let hollow_r = 5
+  sketch plan on xy {
+    disc = circle(d: outer_d)
+    hollow = circle(r: hollow_r, center: [outer_d / 2 - depth + hollow_r, 0])
+    outline = round(disc - spin(hollow, count: scallops), 0.5)
+  }
+  knob = extrude(plan, height)
+  // why: a bevel, not a round, so that the top prints cleanly face down
+  top_edge = chamfer(edges(knob.top, knob.sides), 0.8)
+  // The spring fingers
+  socket = cut(import: core)
+  frame print_bed = place(knob.top, at: [0, 0])
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 2
+assembly "Haptic knob shell" {
+  use base = part("base.part")
+  use board = part("board.part")
+  use motor = part("motor.part")
+  use top = part("top.part")
+  use usb_plug = part("usb_plug.part")
+  use power_plug = part("power_plug.part")
+  joint board_on_posts = fixed(base.board_seat, board.board_seat, same_way: true)
+  joint motor_on_board = fixed(board.board_seat, motor.board_seat, same_way: true)
+  // Lift to take the top off. The catches flex as it passes them, which this slide does not show.
+  joint lift_top = prismatic(base.board_seat, top.board_seat, same_way: true, limit: 0..30, at: 0)
+  pose apart = [lift_top: 30]
+  joint usb = fixed(board.board_seat, usb_plug.board_seat, same_way: true)
+  joint power = fixed(board.board_seat, power_plug.board_seat, same_way: true)
+}

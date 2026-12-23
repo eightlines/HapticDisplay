@@ -1,0 +1,13 @@
+partdown 2
+part "12 V jumper plug" {
+  material "ABS"
+  color "#1c1d20"
+  bought
+  designation "2-pin 2.54 mm jumper-wire connector"
+  // rough: drawn on top of the board, 1 mm above it. Where the user's own 90 degree pins sit was not measured.
+  sketch body_plan on yz(-31.5) { house = rect(5.1, 2.6, center: [0, 3.9]) }
+  house = extrude(body_plan, 14, down: true)
+  sketch wires_plan on yz(-45) { wires = repeat(circle(d: 1.5), at: [[-1.27, 3.9], [1.27, 3.9]]) }
+  wires = extrude(wires_plan, 14, down: true)
+  frame board_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,33 @@
+partdown 2
+// The space inside every knob, as a solid to cut away. All the knobs share this fit.
+// Z 0 is the knob's open rim, and the rotor's top rests at z = grip_h.
+part "Motor socket" {
+  param motor_d: length = 34.53 in 30..40 "Motor diameter"
+  // why: in the shell, the rotor top is 12.46 above the roof, so this leaves a 1 mm gap under the rim
+  param grip_h: length = 11.46 in 10..11.9 "How far the knob goes down over the rotor"
+  // why: the fingers bend by this much each, so this one number sets how tight the knob is
+  param bite: length = 0.22 in 0..0.5 "Squeeze on each side"
+  param finger_t: length = 1.4 in 1..2 "Thickness of the spring fingers"
+  param fingers: count = 12 in 8..16 "Number of spring fingers"
+  param gap: length = 0.7 in 0.5..1.2 "Room behind the fingers"
+  let free_r = motor_d / 2 + 0.15
+  let pad_r = motor_d / 2 - bite
+  let back_r = free_r + finger_t
+  let skirt_r = back_r + gap
+  // why: the pads stay this far below the top, as on the test cap, so a deeper knob grips just as hard
+  let pad_z = grip_h - 8.4
+
+  // The rotor's bore, with a lead-in and a raised pad near the rim
+  sketch bore_half on xz {
+    half = polygon([[0, -1], [free_r + 0.4, -1], [free_r + 0.4, 0], [pad_r, pad_z], [pad_r, pad_z + 2], [free_r, pad_z + 3], [free_r, grip_h], [0, grip_h]])
+  }
+  bore = revolve(bore_half, axis: y)
+
+  // The room behind the fingers, joined to the bore by the slits
+  sketch relief_plan on xy(-1) {
+    ring_gap = circle(r: skirt_r) - circle(r: back_r)
+    slit = rect(finger_t + 1.5, 1.2, center: [free_r + finger_t / 2, 0])
+    outline = ring_gap + spin(slit, count: fingers)
+  }
+  relief = extrude(relief_plan, grip_h + 1)
+}

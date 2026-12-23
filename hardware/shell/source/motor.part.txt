@@ -1,0 +1,19 @@
+partdown 2
+part "2804 motor" {
+  mass 45 g
+  color "#c9ccd1"
+  bought
+  designation "2804 gimbal motor with its spacers and encoder magnet"
+  param rotor_d: length = 34.53 in 30..40 "Diameter"
+  param rotor_h: length = 11.06 in 8..16 "Height of the turning part"
+  // rough: spacers and the still part are plain rounds, 6.8 above the board and 4 tall, from the board's 3D model.
+  sketch spacer_plan on xy(1.6) { spacers = repeat(circle(d: 5.5), at: [[-9.5, 0], [9.5, 0]]) }
+  spacers = extrude(spacer_plan, 7)
+  sketch stator_plan on xy(8.4) { disc = circle(d: rotor_d) }
+  stator = extrude(stator_plan, 3.6)
+  sketch neck_plan on xy(11.8) { disc = circle(d: rotor_d - 6) }
+  neck = extrude(neck_plan, 0.8)
+  sketch rotor_plan on xy(12.4) { ring = circle(d: rotor_d) - circle(d: 6) }
+  rotor = extrude(rotor_plan, rotor_h)
+  frame board_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

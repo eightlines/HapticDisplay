@@ -1,0 +1,13 @@
+partdown 2
+part "USB-C plug" {
+  material "ABS"
+  color "#26282c"
+  bought
+  designation "Your USB-C cable"
+  // rough: the largest plug body the USB-C standard allows. The metal tip inside the port is left out.
+  sketch body_plan on xz(32.6) { grip = rect(12.35, 6.5, center: [0, 3.23], corner: 2.4) }
+  grip = extrude(body_plan, 20)
+  sketch cord_plan on xz(52) { cord = circle(d: 4, center: [0, 3.23]) }
+  cord = extrude(cord_plan, 14)
+  frame board_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

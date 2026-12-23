@@ -11,7 +11,10 @@ The rev 0.1 board drives the motor with working detents. `knob_idf` is the curre
 | `knob_idf` | ESP-IDF 5.5 firmware for the rev 0.1 board. See its [README](knob_idf/README.md) |
 | `knob_board` | PlatformIO (Arduino, SimpleFOC) firmware for the rev 0.1 board |
 | `test_motor`, `test_helloworld` | Bring-up sketches for the rev 0.1 board |
-| `hardware` | KiCad files for the board |
+| `hardware` | KiCad files for the board, and what was sent to JLCPCB |
+| `hardware/shell` | Snap-fit 3D printed shell. See its [README](hardware/shell/README.md) |
+| `hardware/knobs` | Press-fit 3D printed knobs. See their [README](hardware/knobs/README.md) |
+| `hardware/case` | Earlier screw-together case with a wooden dial |
 | `src` | Firmware for the original ESP32 DevKit prototype, described below |
 
 `.env` in this folder holds the WiFi details for all of them.
